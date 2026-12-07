@@ -1,23 +1,14 @@
 # Concert Management Database
 
-A relational database solution for organising the core operations of a concert event. Developed with Oracle SQL, the database manages venue information, stages, artists, event personnel, attendees, tickets, stalls and stall purchases.
+A relational database project for organising the core operations of a concert event. The database models venue information, stages, artists, event personnel, attendees, tickets, stalls and stall purchases.
 
 ## Project overview
 
-The Concert Management Database demonstrates the application of relational database principles to an event-management scenario. It organises related information into structured tables and uses keys and integrity constraints to maintain consistent relationships between records.
-
-### Key features
-
-- Structured relational database schema
-- Primary keys and foreign-key relationships
-- Data integrity constraints, including required fields, unique values and validation rules
-- Sample records for demonstrating database operations
-- SQL queries for retrieving information and generating operational summaries
-- Entity-relationship documentation
+The Concert Management Database demonstrates relational database concepts through structured tables, keys, constraints and SQL queries. The project was completed collaboratively as an academic assignment.
 
 ## Database structure
 
-The database consists of nine tables:
+The database contains nine core entities:
 
 | Table | Description |
 |---|---|
@@ -38,34 +29,41 @@ concert-management-database/
 ├── README.md
 ├── .gitignore
 ├── sql/
+│   ├── 00_original_schema_from_presentation.sql
 │   ├── 01_create_tables.sql
 │   ├── 02_insert_sample_data.sql
 │   └── 03_reporting_queries.sql
 └── documentation/
     ├── database-overview.md
-    └── relationships.md
+    ├── relationships.md
+    └── project-contribution.md
 ```
 
-## Getting started
+## SQL implementations
 
-1. Open Oracle SQL Developer and connect to an Oracle Database schema.
-2. Execute `sql/01_create_tables.sql` to create the database tables.
-3. Execute `sql/02_insert_sample_data.sql` to populate the tables with sample records.
-4. Run the required statements in `sql/03_reporting_queries.sql` to explore the database.
+This repository keeps two related versions of the schema visible:
 
-Execute the scripts in the order shown above.
+- **Original academic schema:** `sql/00_original_schema_from_presentation.sql` preserves the table definitions supplied by the contributor from the academic presentation.
+- **Refined Oracle implementation:** `sql/01_create_tables.sql` is the improved Oracle-oriented version already maintained in this repository. It includes additional constraints, indexes and design refinements.
 
-## Database design
+The two scripts represent different stages of the project and should not be run together in the same schema because they create overlapping entities with different definitions.
 
-The schema uses Oracle data types suited to the information being stored. Monetary values use numeric columns, while telephone numbers are stored as text to preserve leading zeroes and international prefixes. Foreign keys establish relationships between tables, while check and unique constraints support data consistency.
+## Running the refined Oracle implementation
 
-The ticket table references the venue through `VENUE_ID`, avoiding duplicated venue-address information. The `STALL_PURCHASE` table uses its own primary key to allow multiple purchase records for the same attendee and stall.
+To run the current refined implementation:
 
-The entity relationships and design assumptions are described in the [database overview](documentation/database-overview.md) and [relationship documentation](documentation/relationships.md).
+1. Open Oracle SQL Developer and connect to an empty Oracle Database schema.
+2. Execute `sql/01_create_tables.sql`.
+3. Execute `sql/02_insert_sample_data.sql`.
+4. Execute individual queries from `sql/03_reporting_queries.sql`.
 
-## Project contribution
+Run the scripts in that order. The sample records are demonstration data with placeholder contact details.
 
-This is a collaborative academic project. My contribution focused on the Oracle SQL database implementation and scripting, alongside group members who contributed to the wider database design and project deliverables.
+## Individual contribution
+
+This was a collaborative academic project. The contributor's main responsibility was SQL implementation and execution: creating tables, defining keys and relationships, inserting records, retrieving data, updating and deleting records, and demonstrating INNER JOIN queries during the presentation.
+
+Other group members contributed to areas including ERD development and normalization. More detail is available in [Project Contribution and Implementation Notes](documentation/project-contribution.md).
 
 ## Technologies
 
@@ -73,3 +71,7 @@ This is a collaborative academic project. My contribution focused on the Oracle 
 - Oracle SQL
 - SQL Developer
 - Git and GitHub
+
+## Project accuracy
+
+The contributor confirms that the original SQL work was executed and demonstrated during the academic presentation. The original database environment and complete original query files are no longer available. Recreated sample records and representative queries are identified as demonstration material rather than the exact original presentation data.
